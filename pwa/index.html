@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KDMP Distribusi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#990213">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KDMP Distribusi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/favicon-32.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#990213;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+#shell{position:fixed;inset:0;background:#990213;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#app{width:100%;height:100%;border:0;background:#f6f7fb;display:block}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#990213;color:#fff;text-align:center;padding:24px;z-index:10;transition:opacity .4s}
+.ov img{width:min(60vw,260px);border-radius:28px}.ov.hide{opacity:0;pointer-events:none}
+.sp{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;margin-top:22px}@keyframes s{to{transform:rotate(360deg)}}
+button{font:inherit;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#990213;font-weight:700;margin-top:16px}
+#off{display:none}#off.show{display:flex}
+#guide{position:fixed;inset:0;background:rgba(40,0,6,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}#guide.show{display:flex}
+#guide>div{background:#fff;color:#1e293b;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;text-align:left}
+#guide h3{margin:0 0 8px;color:#5e0012}#guide li{margin:6px 0;font-size:14px;line-height:1.5}
+</style></head><body>
+<div id="shell"><iframe id="app" title="KDMP Distribusi" allow="camera; clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div class="ov" id="splash"><img src="icons/splash-logo.png" alt="KDMP Distribusi"><div class="sp"></div></div>
+<div class="ov" id="off" style="display:none"><img src="icons/icon-192.png" alt="" style="width:96px"><h2>Tidak ada koneksi</h2><p style="opacity:.85;max-width:320px">Aplikasi membutuhkan internet untuk membaca dan menyimpan data. Tidak ada data yang disimpan selama offline.</p><button id="retry">Coba lagi</button></div>
+<div id="guide"><div><h3>Pasang KDMP Distribusi</h3>
+<b>Android (Chrome)</b><ol><li>Ketuk menu ⋮ di kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li></ol>
+<b>iPhone / iPad (Safari)</b><ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol Bagikan (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ol>
+<b>Desktop (Chrome / Edge)</b><ol><li>Klik ikon pasang di ujung kanan address bar, atau menu ⋮ → <b>Instal KDMP Distribusi</b>.</li></ol>
+<button id="inst" style="background:#990213;color:#fff;width:100%;display:none">Pasang sekarang</button><button id="gc" style="background:#f1f5f9;color:#334155;width:100%">Tutup</button></div></div>
+<script>
+/* ===== KONFIGURASI: isi dengan URL Web App Apps Script (yang berakhiran /exec) ===== */
+var APP_URL='https://script.google.com/macros/s/AKfycbxesTnLjn1bfBvMCj0wlkMwzsPhcxU2Y-l2HCyEzd0PrAFwsmHnuKWGbs1XVhiYR80v/exec';
+/* ================================================================================== */
+var f=document.getElementById('app'),sp=document.getElementById('splash'),off=document.getElementById('off'),dp=null;
+function load(){if(!navigator.onLine){off.style.display='flex';off.classList.add('show');sp.classList.add('hide');return}off.style.display='none';off.classList.remove('show');sp.classList.remove('hide');f.src=APP_URL}
+f.addEventListener('load',function(){if(f.src&&f.src.indexOf('http')===0)setTimeout(function(){sp.classList.add('hide')},400)});
+addEventListener('online',load);addEventListener('offline',function(){off.style.display='flex';off.classList.add('show')});
+document.getElementById('retry').onclick=load;load();
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;document.getElementById('inst').style.display='block'});
+addEventListener('appinstalled',function(){dp=null;document.getElementById('guide').classList.remove('show')});
+document.getElementById('inst').onclick=function(){if(dp){dp.prompt();dp=null}};
+document.getElementById('gc').onclick=function(){document.getElementById('guide').classList.remove('show')};
+addEventListener('message',function(e){if(e.data&&e.data.kdmp==='install'){if(dp){dp.prompt();dp=null}else document.getElementById('guide').classList.add('show')}});
+</script></body></html>
