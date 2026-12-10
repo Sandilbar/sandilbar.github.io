@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "sandilbar-github-io",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./pwa"
+  }
+}
